@@ -39,6 +39,23 @@ npm run dev
 
 Open the app on both phones. In your browser menu, tap "Add to Home Screen" to install it as an app.
 
+## Android app
+
+The `mobile/` folder is a React Native (Expo) version of the app. It uses the same Supabase database as the web app, and keeps sharing the driver's location while his screen is locked.
+
+**Download:** https://github.com/AshIgnYeo/Husjek/releases/latest/download/husjek.apk
+
+Open the link on the phone, then allow your browser to install unknown apps when Android asks.
+
+### How releases are built
+
+Every push that changes `mobile/` runs `.github/workflows/android-release.yml`, which builds the APK and publishes it as a GitHub Release. The workflow needs two repository secrets (Settings > Secrets and variables > Actions):
+
+- `EXPO_PUBLIC_SUPABASE_URL`
+- `EXPO_PUBLIC_SUPABASE_ANON_KEY`
+
+Use the same values as the web app's `.env.local`.
+
 ## Tech stack
 
 - **Next.js** — React framework
@@ -47,3 +64,4 @@ Open the app on both phones. In your browser menu, tap "Add to Home Screen" to i
 - **Geolocation API** — Live location tracking
 - **Web Notifications** — Push alerts
 - **PWA** — Installable on mobile
+- **Expo / React Native** — Android app in `mobile/`
